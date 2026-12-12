@@ -16,6 +16,16 @@ h1{font-size:clamp(2.2rem,6.8vw,4.7rem);line-height:1.05;letter-spacing:-.06em;m
 .case-footer{display:flex;flex-wrap:wrap;gap:13px;justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.94rem}
 @media(max-width:570px){main{padding-top:28px}.case-sections{grid-template-columns:1fr}.case-sections section{padding:15px}.project-cover{border-radius:12px}}
 @media(prefers-reduced-motion:no-preference){@keyframes enter{from{transform:translateY(6px);opacity:.78}to{transform:translateY(0);opacity:1}}.case-lead,.visuals{animation:enter .35s ease-out}}
+
+/* Electric navy · coordinated case studies */
+:root{color-scheme:light;--bg:#eef2fb;--panel:#fff;--ink:#142040;--sub:#465572;--line:#d5def2;--accent:#2444ba;--lilac:#6236b7}
+body{background:radial-gradient(ellipse at 86% 0%,#d9e0ff 0,transparent 560px),var(--bg)}
+.top{background:#111a38;border-color:#5366a1}.top .brand,.top .crumb{color:#f3f5ff}.top .mark{background:linear-gradient(140deg,#aebdff,#8cf0dc);color:#17224a}
+h1{color:#1b3274}.chips li{background:#e6edff;border-color:#c8d5fa}
+.case-sections section,.case-demos{border-top:3px solid #5369dc;box-shadow:0 6px 18px #243a7b0c}
+.case-sections section:nth-child(2){border-top-color:#da8343}.case-sections section:nth-child(3),.case-demos{border-top-color:#1b9f95}
+.project-cover figcaption{color:#fff}.case-demos a{border-color:#939fdd}.case-demos a:hover{background:#e5ecff}
+@media(prefers-reduced-motion:no-preference){.case-demos a,.case-footer a{transition:background-color .18s,color .18s}}
 </style></head>
 <body><header class="top"><div class="bar"><a class="brand" href="./"><span aria-hidden="true" class="mark">MM</span>Mavra Muzmmal</a><a class="crumb" href="./#work">← All projects</a></div></header>
 <main><div class="case-lead"><p class="eyebrow">Case study · Device simulation</p><h1>Semiconductor device simulation</h1><p class="intro">Explore how changes to a MOSFET’s geometry and doping affect device behavior.</p><ul class="chips" aria-label="Tools and technologies"><li>Synopsys Sentaurus TCAD</li><li>MOSFET modelling</li></ul></div>
