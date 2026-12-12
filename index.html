@@ -34,6 +34,21 @@ details{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:
 .portrait{padding:24px}
 .portrait img{display:block;width:min(100%,216px);height:auto;border-radius:20px;border:2px solid #b8e8d9;box-shadow:0 12px 28px #0004}
 @media(max-width:620px){.portrait{padding:20px}.portrait img{width:min(100%,154px);border-radius:16px}}
+
+/* Motion and interaction polish */
+.card{border-color:#c9ddda;box-shadow:0 3px 12px #13272b08}
+.card:focus-within,.card:hover{border-color:#70ac9d;box-shadow:0 12px 26px #13272b14}
+.case-notes summary::marker{color:#008b75}
+.view-options label:hover span{background:#edf7f4}
+.view-options input:checked+span{background:var(--dark)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes portfolio-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .hero>div,.portrait{animation:portfolio-appear 420ms ease-out both}
+  .portrait{animation-delay:75ms}
+  .view-options span,.card{transition:background-color 160ms ease,border-color 180ms ease,box-shadow 180ms ease,transform 180ms ease}
+  @media(hover:hover){.card:hover{transform:translateY(-3px)}}
+}
+@media(min-width:1050px){#skills .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body id="top">
@@ -62,7 +77,8 @@ details{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:
 </ul></section>
 <section id="skills"><div class="head"><span class="kicker">Toolkit</span><h2>Skills in practice</h2></div><div class="grid">
 <article class="skill"><h3>Support &amp; QA</h3><p>Customer troubleshooting, functional testing, evaluation guidelines, technical documentation, online order support.</p></article>
-<article class="skill"><h3>Software</h3><p>Python, Java, Git, Linux/Unix, REST APIs, MySQL, React, and Flask.</p></article>
+<article class="skill"><h3>Programming Languages</h3><p>Python, Java, C, C++, JavaScript, SystemVerilog, MATLAB, and Bash.</p></article>
+<article class="skill"><h3>Software &amp; Web Tools</h3><p>HTML, CSS, Git, Linux/Unix, REST APIs, MySQL, React, and Flask.</p></article>
 <article class="skill"><h3>Hardware</h3><p>SystemVerilog, FPGA verification, ModelSim, Cadence, Raspberry Pi, and ESP32.</p></article>
 </div></section>
 <section id="education"><div class="head"><span class="kicker">Education</span><h2>York University</h2><p>Bachelor of Engineering, Computer Engineering · Expected April 2027</p></div><ul class="timeline"><li><span class="date">2017 – 2019</span><div><h3>University of the Punjab</h3><p>Associate Degree, Mathematics and Physics · Lahore, Pakistan</p></div></li></ul></section>
@@ -123,6 +139,13 @@ details{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:
       'customer-service': 'Open to customer service and customer support opportunities in the GTA or remote.'
     };
     byId('contact-line').textContent=contact[key];
+    if (updateUrl && matchMedia('(prefers-reduced-motion: no-preference)').matches && typeof byId('role-line').animate==='function') {
+      for (const id of ['role-line','intro-line']) {
+        const el=byId(id);
+        for (const previous of el.getAnimations()) previous.cancel();
+        el.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:190,easing:'ease-out'});
+      }
+    }
     const main=document.querySelector('main');
     const cards=byId('work').querySelector('.grid');
     const timeline=byId('experience').querySelector('.timeline');
