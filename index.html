@@ -30,6 +30,10 @@ details{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:
 .archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:9px 12px}.archive details{margin:0;padding:12px 13px}.archive details[open] summary{margin-bottom:8px}.archive .stack{margin:0 0 9px;font-size:.79rem;color:var(--accent);font-weight:650}.archive summary{color:var(--ink);line-height:1.35}
 @media(min-width:1000px){.view-options{grid-template-columns:repeat(4,minmax(0,1fr))}.view-options label,.view-options label:nth-child(even){border-bottom:0;border-right:1px solid var(--line)}.view-options label:last-child{border-right:0}.view-options span{padding-inline:8px;text-align:center;font-size:.77rem}}
 @media(max-width:620px){.archive{grid-template-columns:1fr}}
+/* Keep the original portrait uncropped. */
+.portrait{padding:24px}
+.portrait img{display:block;width:min(100%,216px);height:auto;border-radius:20px;border:2px solid #b8e8d9;box-shadow:0 12px 28px #0004}
+@media(max-width:620px){.portrait{padding:20px}.portrait img{width:min(100%,154px);border-radius:16px}}
 </style>
 </head>
 <body id="top">
